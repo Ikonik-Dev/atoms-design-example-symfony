@@ -1,0 +1,19 @@
+{#
+    Composant Organism : Liste d'articles
+    
+    Paramètres disponibles :
+    - articles (array, obligatoire) : Liste des articles [{title: 'Titre', content: 'Contenu'}]
+    - class (string, optionnel) : Classes CSS supplémentaires
+#}
+
+<section class="article-list {{ class|default('') }}">
+    {% for article in articles %}
+        <article class="article-item">
+            {% include 'molecules/cards/card.html.twig' with {
+                'title': article.title,
+                'content': article.content,
+                'class': 'article-card'
+            } %}
+        </article>
+    {% endfor %}
+</section>

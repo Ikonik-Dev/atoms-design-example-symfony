@@ -1,0 +1,368 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Atomic Design{% endblock %}
+
+{% block body %}
+<!-- Header principal -->
+{% include 'organisms/header/main-header.html.twig' with {
+    'logo': 'Mon Site',
+    'navigation': [
+        {text: 'Accueil', href: '/', active: true},
+        {text: 'À propos', href: '/about', active: false},
+        {text: 'Services', href: '/services', active: false},
+        {text: 'Contact', href: '/contact', active: false},
+        {text: 'Exemples', href: '/atomic-design/button', active: false}
+    ]
+} %}
+
+<!-- Contenu principal -->
+<main class="main-content">
+    <section class="hero">
+        <div class="container">
+            {% include 'atoms/typography/heading.html.twig' with {
+                'text': 'Bienvenue sur notre site',
+                'level': 1,
+                'class': 'hero-title'
+            } %}
+            
+            {% include 'atoms/typography/paragraph.html.twig' with {
+                'text': 'Découvrez notre approche moderne du développement web avec l\'Atomic Design.',
+                'class': 'hero-description'
+            } %}
+            
+            {% include 'atoms/buttons/button.html.twig' with {
+                'text': 'Découvrir nos services',
+                'class': 'btn-primary hero-button'
+            } %}
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            {% include 'atoms/typography/heading.html.twig' with {
+                'text': 'Nos fonctionnalités',
+                'level': 2,
+                'class': 'section-title'
+            } %}
+            
+            <div class="features-grid">
+                {% include 'molecules/cards/card.html.twig' with {
+                    'title': 'Design Modulaire',
+                    'content': 'Nos composants sont conçus pour être réutilisables et maintenables.',
+                    'class': 'feature-card'
+                } %}
+                
+                {% include 'molecules/cards/card.html.twig' with {
+                    'title': 'Performance Optimisée',
+                    'content': 'Code léger et optimisé pour une expérience utilisateur fluide.',
+                    'class': 'feature-card'
+                } %}
+                
+                {% include 'molecules/cards/card.html.twig' with {
+                    'title': 'Facilité de Maintenance',
+                    'content': 'Architecture claire permettant une maintenance simplifiée.',
+                    'class': 'feature-card'
+                } %}
+            </div>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            {% include 'atoms/typography/heading.html.twig' with {
+                'text': 'Rechercher du contenu',
+                'level': 2,
+                'class': 'section-title'
+            } %}
+            
+            {% include 'molecules/search/search-bar.html.twig' with {
+                'placeholder': 'Tapez votre recherche...',
+                'class': 'main-search'
+            } %}
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <div class="container">
+            {% include 'atoms/typography/heading.html.twig' with {
+                'text': 'Nous contacter',
+                'level': 2,
+                'class': 'section-title'
+            } %}
+            
+            <form class="contact-form-container">
+                {% include 'molecules/forms/form-field.html.twig' with {
+                    'label': 'Votre nom',
+                    'name': 'name',
+                    'type': 'text',
+                    'placeholder': 'Entrez votre nom',
+                    'required': true
+                } %}
+                
+                {% include 'molecules/forms/form-field.html.twig' with {
+                    'label': 'Votre email',
+                    'name': 'email',
+                    'type': 'email',
+                    'placeholder': 'votre@email.com',
+                    'required': true
+                } %}
+                
+                <div class="form-field">
+                    {% include 'atoms/labels/label.html.twig' with {
+                        'text': 'Votre message',
+                        'for': 'message',
+                        'required': true
+                    } %}
+                    
+                    {% include 'atoms/inputs/textarea.html.twig' with {
+                        'name': 'message',
+                        'placeholder': 'Votre message...',
+                        'rows': 5,
+                        'required': true
+                    } %}
+                </div>
+                
+                {% include 'atoms/buttons/button.html.twig' with {
+                    'text': 'Envoyer',
+                    'type': 'submit',
+                    'class': 'btn-success'
+                } %}
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- Footer principal -->
+{% include 'organisms/footer/main-footer.html.twig' with {
+    'copyright': '© 2025 Mon Site. Tous droits réservés.',
+    'links': [
+        {text: 'Mentions légales', href: '/legal'},
+        {text: 'Politique de confidentialité', href: '/privacy'},
+        {text: 'CGU', href: '/terms'}
+    ]
+} %}
+
+<style>
+/* Styles de base pour la démonstration */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.main-content {
+    min-height: 60vh;
+}
+
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+.features {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.search-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.main-search {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+}
+
+.contact-form {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+}
+
+.contact-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+/* Styles pour les composants */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+}
+
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.required {
+    color: #dc3545;
+}
+
+.main-header {
+    background-color: #343a40;
+    color: white;
+    padding: 20px 0;
+}
+
+.header-brand .logo {
+    color: white;
+    margin: 0;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: #ccc;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #495057;
+    color: white;
+}
+
+.main-footer {
+    background-color: #212529;
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+.footer-link .nav-link {
+    color: #adb5bd;
+}
+
+.footer-link .nav-link:hover {
+    color: white;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 20px 0;
+}
+
+.card-body {
+    padding: 0 20px 20px;
+}
+
+.card-title {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.search-button {
+    flex-shrink: 0;
+}
+</style>
+{% endblock %}

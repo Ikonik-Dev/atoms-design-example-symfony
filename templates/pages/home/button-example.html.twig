@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Exemple de composant Bouton{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Exemples d'utilisation du composant Bouton</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Exemples visuels</h3>
+            
+            <div class="mb-3">
+                <h5>Bouton simple :</h5>
+                {% include 'atoms/buttons/button.html.twig' with {
+                    'text': 'Cliquez ici'
+                } %}
+            </div>
+            
+            <div class="mb-3">
+                <h5>Bouton avec classe Bootstrap :</h5>
+                {% include 'atoms/buttons/button.html.twig' with {
+                    'text': 'Bouton Primary',
+                    'class': 'btn-primary'
+                } %}
+            </div>
+            
+            <div class="mb-3">
+                <h5>Bouton de type submit :</h5>
+                {% include 'atoms/buttons/button.html.twig' with {
+                    'text': 'Valider',
+                    'type': 'submit',
+                    'class': 'btn-success'
+                } %}
+            </div>
+            
+            <div class="mb-3">
+                <h5>Bouton désactivé :</h5>
+                {% include 'atoms/buttons/button.html.twig' with {
+                    'text': 'Indisponible',
+                    'class': 'btn-secondary',
+                    'disabled': true
+                } %}
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <h3>Code d'exemple</h3>
+            <p>Voici comment utiliser le composant bouton dans vos templates :</p>
+            
+            <pre><code>{{ '{% include \'atoms/buttons/button.html.twig\' with {
+    \'text\': \'Mon bouton\'
+} %}' }}</code></pre>
+            
+            <pre><code>{{ '{% include \'atoms/buttons/button.html.twig\' with {
+    \'text\': \'Bouton stylé\',
+    \'class\': \'btn-primary\',
+    \'type\': \'submit\'
+} %}' }}</code></pre>
+            
+            <h4>Paramètres disponibles :</h4>
+            <ul>
+                <li><strong>text</strong> (obligatoire) : Le texte affiché sur le bouton</li>
+                <li><strong>type</strong> (optionnel) : button, submit, reset (défaut: button)</li>
+                <li><strong>class</strong> (optionnel) : Classes CSS supplémentaires</li>
+                <li><strong>disabled</strong> (optionnel) : true pour désactiver le bouton</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 14px;
+}
+</style>
+{% endblock %}
